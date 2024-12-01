@@ -1,4 +1,4 @@
-# Sistema para a Federação Piauiense de Judô (FPIJ)
+# (FPIJ)
 
 Este documento define os requisitos específicos para o Sistema para a Federação Piauiense de Judô (FPIJ) e detalha as especificações das funcionalidades, capacidades, atributos críticos e outras características do sistema proposto.
 
