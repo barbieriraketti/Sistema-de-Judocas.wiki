@@ -11,7 +11,7 @@
    - [E7 - Adicionar Entidade](#e7---adicionar-entidade)
    - [E8 - Buscar Entidade](#e8---buscar-entidade)
    - [E9 - Atualizar Entidade](#e9---atualizar-entidade)
-3. [Considerações Finais](#considerações-finais)
+
 
 ---
 
@@ -399,5 +399,3 @@
 
 ---
 
-Considerações Finais
-Este documento visa garantir que todas as funcionalidades críticas do Sistema de Gestão de Judô sejam testadas de forma abrangente, assegurando a qualidade e a confiabilidade do sistema antes de sua implantação.
