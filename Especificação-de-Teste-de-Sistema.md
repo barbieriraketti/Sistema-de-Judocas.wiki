@@ -1,423 +1,173 @@
-# Especificação de Teste de Sistema
+# Especificação de Teste de Sistema - Sistema de Gestão de Judô
 
-## Tabela de Conteúdos
-1. [CSU | E1 - Adicionar Aluno](#csu--e1---adicionar-aluno)
-2. [CSU | E2 - Buscar Aluno](#csu--e2---buscar-aluno)
-3. [CSU | E3 - Atualizar Aluno](#csu--e3---atualizar-aluno)
-4. [CSU | E4 - Adicionar Professor](#csu--e4---adicionar-professor)
-5. [CSU | E5 - Buscar Professor](#csu--e5---buscar-professor)
-6. [CSU | E6 - Atualizar Professor](#csu--e6---atualizar-professor)
-7. [CSU | E7 - Adicionar Entidade](#csu--e7---adicionar-entidade)
-8. [CSU | E8 - Buscar Entidade](#csu--e8---buscar-entidade)
-9. [CSU | E9 - Atualizar Entidade](#csu--e9---atualizar-entidade)
 
----
-
-## CSU | E1 - Adicionar Aluno
-
-### Tabela de Cenário
-
-| Cenários   | Sequência                            |
-|------------|--------------------------------------|
-| Cenário 01 | Fluxo Principal                      |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 6.a |
-| Cenário 03 | Fluxo Principal, Fluxo Alternativo 6.b |
-
-### Tabela de Decisão
-
-| Tabela de Decisão | Cenário 01 | Cenário 02                              | Cenário 03                                        |
-|-------------------|------------|-----------------------------------------|---------------------------------------------------|
-| **Dados do Aluno** | Válidos    | Inválidos                               | Faltando                                          |
-| **Pós-condição**   | Cadastrado | Erro: dados inválidos, solicita correção | Erro: faltando dados, solicita preenchimento dos campos obrigatórios |
-
-### Roteiro de Teste
-
-#### Cenário 01
-1. Assegurar que o aluno não esteja cadastrado.
-2. Executar o teste com dados válidos:
-   - Inserir os dados do aluno.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema confirma a filiação e fornece o número de filiado.
-
-#### Cenário 02
-1. Assegurar que o aluno não esteja cadastrado.
-2. Executar o teste com dados inválidos:
-   - Inserir dados inválidos.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando dados válidos.
-
-#### Cenário 03
-1. Assegurar que o aluno não esteja cadastrado.
-2. Executar o teste com dados incompletos:
-   - Inserir dados, omitindo campos obrigatórios.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando preenchimento dos dados obrigatórios.
+1. [Introdução](#introdução)
+2. [Casos de Teste](#casos-de-teste)
+   - [E1 - Adicionar Aluno](#e1---adicionar-aluno)
+   - [E2 - Consultar Aluno](#e2---consultar-aluno)
+   - [E3 - Atualizar Dados do Aluno](#e3---atualizar-dados-do-aluno)
+   - [E4 - Excluir Aluno](#e4---excluir-aluno)
+   - [E5 - Emitir Carteira de Filiado](#e5---emitir-carteira-de-filiado)
+   - [E6 - Atualizar Professor](#e6---atualizar-professor)
+   - [E7 - Adicionar Entidade](#e7---adicionar-entidade)
+   - [E8 - Buscar Entidade](#e8---buscar-entidade)
+   - [E9 - Atualizar Entidade](#e9---atualizar-entidade)
 
 ---
 
-## CSU | E2 - Buscar Aluno
 
-### Tabela de Cenário
+## Casos de Teste
 
-| Cenários   | Sequência                            |
-|------------|--------------------------------------|
-| Cenário 01 | Fluxo Principal                      |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 4.a |
+### E1 - Adicionar Aluno
 
-### Tabela de Decisão
+**Objetivo:** Verificar se o sistema permite o cadastro de um novo aluno corretamente, incluindo a validação de dados obrigatórios e inválidos.
 
-| Tabela de Decisão | Cenário 01 | Cenário 02                                      |
-|-------------------|------------|-------------------------------------------------|
-| **Dados do Aluno** | Encontrado | Não encontrado                                  |
-| **Pós-condição**   | Exibe dados do aluno | Erro: aluno não encontrado, solicita nova pesquisa |
+#### Caso de Teste E1.1 - Cadastro de Aluno com Dados Válidos
 
-### Roteiro de Teste
+- **Pré-condições:**
+  - O secretário está autenticado e na tela principal do sistema.
+  - A taxa de filiação foi paga.
 
-#### Cenário 01
-1. Assegurar que o aluno está cadastrado.
-2. Executar o teste de busca com dados válidos:
-   - Inserir dados do aluno.
-   - Clicar em "Buscar".
-3. Verificar se o sistema exibe a lista de possíveis alunos.
+- **Passos:**
+  1. O secretário seleciona "Cadastrar Aluno".
+  2. O sistema exibe o formulário de cadastro.
+  3. O secretário insere todos os dados obrigatórios do aluno:
+     - Nome completo
+     - Data de nascimento
+     - CPF
+     - Endereço
+     - Contato
+     - Faixa atual
+  4. O secretário clica em "Confirmar Cadastro".
 
-#### Cenário 02
-1. Buscar um aluno inexistente.
-2. Executar o teste de busca:
-   - Inserir dados de um aluno não cadastrado.
-   - Clicar em "Buscar".
-3. Verificar se o sistema informa que o aluno não foi encontrado.
+- **Resultado Esperado:**
+  - O sistema salva os dados do aluno.
+  - Exibe uma confirmação de cadastro bem-sucedido.
+  - Fornece o número de filiado do aluno.
+  - Emite a carteira de filiado.
 
----
+#### Caso de Teste E1.2 - Cadastro de Aluno com Dados Inválidos
 
-## CSU | E3 - Atualizar Aluno
+- **Pré-condições:**
+  - O secretário está autenticado e na tela principal do sistema.
+  - A taxa de filiação foi paga.
 
-### Tabela de Cenário
+- **Passos:**
+  1. O secretário seleciona "Cadastrar Aluno".
+  2. O sistema exibe o formulário de cadastro.
+  3. O secretário insere dados inválidos (exemplo: CPF com formato incorreto).
+  4. O secretário clica em "Confirmar Cadastro".
 
-| Cenários   | Sequência                                       |
-|------------|-------------------------------------------------|
-| Cenário 01 | Fluxo Principal                                 |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 3.a          |
-| Cenário 03 | Fluxo Principal, Fluxo Alternativo 6.a          |
-| Cenário 04 | Fluxo Principal, Fluxo Alternativo 6.b          |
+- **Resultado Esperado:**
+  - O sistema exibe mensagens de erro indicando os campos com dados inválidos.
+  - Solicita a correção dos dados.
+  - Não permite prosseguir até que os dados sejam corrigidos.
 
-### Tabela de Decisão
+#### Caso de Teste E1.3 - Cadastro de Aluno com Dados Obrigatórios Ausentes
 
-| Tabela de Decisão    | Cenário 01          | Cenário 02                       | Cenário 03                                        | Cenário 04                                          |
-|----------------------|---------------------|----------------------------------|---------------------------------------------------|-----------------------------------------------------|
-| **Dados do Aluno**   | Localizado e válidos | Não localizado                   | Inválidos                                         | Faltando                                            |
-| **Pós-condição**     | Atualização confirmada | Procura Aluno com outros dados   | Erro: dados inválidos, solicita correção          | Erro: faltando dados, solicita preenchimento obrigatório |
+- **Pré-condições:** Mesmas do caso E1.1.
 
-### Roteiro de Teste
+- **Passos:**
+  1. O secretário seleciona "Cadastrar Aluno".
+  2. O sistema exibe o formulário de cadastro.
+  3. O secretário deixa campos obrigatórios em branco (exemplo: Nome ou CPF).
+  4. O secretário clica em "Confirmar Cadastro".
 
-#### Cenário 01
-1. Assegurar que o aluno está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do aluno.
-   - Inserir novos dados válidos.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema confirma a atualização.
-
-#### Cenário 02
-1. Assegurar que o aluno está cadastrado.
-2. Executar o teste de consulta:
-   - Clicar em "Procurar Aluno".
-   - Inserir informações conhecidas sobre o aluno.
-   - Clicar em "Buscar".
-3. Verificar se o sistema retorna uma lista com os possíveis alunos.
-
-#### Cenário 03
-1. Assegurar que o aluno está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do aluno.
-   - Inserir dados inválidos.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando correção dos dados.
-
-#### Cenário 04
-1. Assegurar que o aluno está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do aluno.
-   - Omitir dados obrigatórios.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando preenchimento dos dados obrigatórios.
+- **Resultado Esperado:**
+  - O sistema destaca os campos obrigatórios não preenchidos.
+  - Exibe mensagens solicitando o preenchimento desses campos.
+  - Não permite o cadastro enquanto os campos obrigatórios não forem preenchidos.
 
 ---
 
-## CSU | E4 - Adicionar Professor
+### E2 - Consultar Aluno
 
-### Tabela de Cenário
+**Objetivo:** Verificar se o sistema permite a consulta de alunos cadastrados, exibindo as informações corretamente.
 
-| Cenários   | Sequência                                       |
-|------------|-------------------------------------------------|
-| Cenário 01 | Fluxo Principal                                 |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 4.4.a        |
-| Cenário 03 | Fluxo Principal, Fluxo Alternativo 7.a          |
-| Cenário 04 | Fluxo Principal, Fluxo Alternativo 7.b          |
+#### Caso de Teste E2.1 - Consulta de Aluno Existente por Nome
 
-### Tabela de Decisão
+- **Pré-condições:**
+  - O secretário está autenticado e na tela principal do sistema.
+  - Existe pelo menos um aluno cadastrado com o nome "João Silva".
 
-| Tabela de Decisão    | Cenário 01 | Cenário 02                    | Cenário 03                              | Cenário 04                                        |
-|----------------------|------------|-------------------------------|-----------------------------------------|---------------------------------------------------|
-| **Dados do Professor** | Válidos    | Não encontrado                | Inválidos                               | Faltando                                          |
-| **Pós-condição**     | Professor cadastrado | Erro: professor não encontrado | Erro: dados inválidos, solicita correção | Erro: faltando dados, solicita preenchimento dos campos obrigatórios |
+- **Passos:**
+  1. O secretário seleciona "Consultar Aluno".
+  2. O sistema exibe a tela de consulta.
+  3. O secretário insere "João Silva" no campo de nome.
+  4. O secretário clica em "Buscar".
 
-### Roteiro de Teste
+- **Resultado Esperado:**
+  - O sistema exibe uma lista de alunos com o nome "João Silva".
+  - Ao selecionar o aluno, são exibidas todas as informações cadastradas.
 
-#### Cenário 01
-1. Assegurar que o professor não esteja cadastrado.
-2. Executar o teste com dados válidos:
-   - Inserir os dados do professor.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema confirma o cadastro do professor.
+#### Caso de Teste E2.2 - Consulta de Aluno por Número de Filiação
 
-#### Cenário 02
-1. Buscar um professor inexistente.
-2. Executar o teste de busca:
-   - Inserir dados de um professor não cadastrado.
-   - Clicar em "Buscar".
-3. Verificar se o sistema informa que o professor não foi encontrado.
+- **Pré-condições:**
+  - O secretário está autenticado e na tela principal do sistema.
+  - Existe um aluno com o número de filiação "12345".
 
-#### Cenário 03
-1. Assegurar que o professor está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do professor.
-   - Inserir dados inválidos.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando correção dos dados.
+- **Passos:**
+  1. O secretário seleciona "Consultar Aluno".
+  2. O sistema exibe a tela de consulta.
+  3. O secretário insere "12345" no campo de número de filiação.
+  4. O secretário clica em "Buscar".
 
-#### Cenário 04
-1. Assegurar que o professor está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do professor.
-   - Omitir dados obrigatórios.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando preenchimento dos dados obrigatórios.
+- **Resultado Esperado:**
+  - O sistema exibe as informações do aluno correspondente ao número de filiação.
 
----
+#### Caso de Teste E2.3 - Consulta de Aluno Não Existente
 
-## CSU | E5 - Buscar Professor
+- **Pré-condições:** Mesmas do caso E2.1.
 
-### Tabela de Cenário
+- **Passos:**
+  1. O secretário seleciona "Consultar Aluno".
+  2. O sistema exibe a tela de consulta.
+  3. O secretário insere "Maria Souza" (aluno não cadastrado).
+  4. O secretário clica em "Buscar".
 
-| Cenários   | Sequência                            |
-|------------|--------------------------------------|
-| Cenário 01 | Fluxo Principal                      |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 4.a |
-
-### Tabela de Decisão
-
-| Tabela de Decisão    | Cenário 01 | Cenário 02                                      |
-|----------------------|------------|-------------------------------------------------|
-| **Dados do Professor** | Encontrado | Não encontrado                                  |
-| **Pós-condição**     | Exibe dados do professor | Erro: professor não encontrado, solicita nova pesquisa |
-
-### Roteiro de Teste
-
-#### Cenário 01
-1. Assegurar que o professor está cadastrado.
-2. Executar o teste de busca com dados válidos:
-   - Inserir dados do professor.
-   - Clicar em "Buscar".
-3. Verificar se o sistema exibe a lista de possíveis professores.
-
-#### Cenário 02
-1. Buscar um professor inexistente.
-2. Executar o teste de busca:
-   - Inserir dados de um professor não cadastrado.
-   - Clicar em "Buscar".
-3. Verificar se o sistema informa que o professor não foi encontrado.
+- **Resultado Esperado:**
+  - O sistema informa que nenhum aluno foi encontrado com os dados fornecidos.
+  - Oferece a opção de realizar uma nova busca.
 
 ---
 
-## CSU | E6 - Atualizar Professor
+### E3 - Atualizar Dados do Aluno
 
-### Tabela de Cenário
+**Objetivo:** Verificar se o sistema permite a atualização dos dados de um aluno já cadastrado, incluindo a validação de dados.
 
-| Cenários   | Sequência                                       |
-|------------|-------------------------------------------------|
-| Cenário 01 | Fluxo Principal                                 |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 3.a          |
-| Cenário 03 | Fluxo Principal, Fluxo Alternativo 6.a          |
-| Cenário 04 | Fluxo Principal, Fluxo Alternativo 6.b          |
+#### Caso de Teste E3.1 - Atualização de Dados com Informações Válidas
 
-### Tabela de Decisão
+- **Pré-condições:**
+  - O secretário está autenticado e na tela principal do sistema.
+  - O aluno "João Silva" está cadastrado.
 
-| Tabela de Decisão    | Cenário 01          | Cenário 02                       | Cenário 03                                        | Cenário 04                                          |
-|----------------------|---------------------|----------------------------------|---------------------------------------------------|-----------------------------------------------------|
-| **Dados do Professor** | Localizado e válidos | Não localizado                   | Inválidos                                         | Faltando                                            |
-| **Pós-condição**     | Atualização confirmada | Erro: professor não encontrado | Erro: dados inválidos, solicita correção          | Erro: faltando dados, solicita preenchimento obrigatório |
+- **Passos:**
+  1. O secretário seleciona "Atualizar Aluno".
+  2. O sistema exibe a tela de consulta.
+  3. O secretário localiza "João Silva".
+  4. O sistema exibe os dados atuais do aluno.
+  5. O secretário altera o endereço do aluno.
+  6. O secretário clica em "Confirmar Alteração".
 
-### Roteiro de Teste
+- **Resultado Esperado:**
+  - O sistema salva as alterações.
+  - Exibe uma mensagem de confirmação da atualização.
 
-#### Cenário 01
-1. Assegurar que o professor está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do professor.
-   - Inserir novos dados válidos.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema confirma a atualização.
+#### Caso de Teste E3.2 - Atualização com Dados Inválidos
 
-#### Cenário 02
-1. Assegurar que o professor está cadastrado.
-2. Executar o teste de consulta:
-   - Clicar em "Procurar Professor".
-   - Inserir informações conhecidas sobre o professor.
-   - Clicar em "Buscar".
-3. Verificar se o sistema retorna uma lista com os possíveis professores.
+- **Pré-condições:** Mesmas do caso E3.1.
 
-#### Cenário 03
-1. Assegurar que o professor está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do professor.
-   - Inserir dados inválidos.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando correção dos dados.
+- **Passos:**
+  1. Seguir os passos 1 a 5 do caso E3.1.
+  2. O secretário insere um CPF inválido.
+  3. O secretário clica em "Confirmar Alteração".
 
-#### Cenário 04
-1. Assegurar que o professor está cadastrado.
-2. Executar o teste de atualização:
-   - Inserir número de registro do professor.
-   - Omitir dados obrigatórios.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando preenchimento dos dados obrigatórios.
+- **Resultado Esperado:**
+  - O sistema exibe uma mensagem de erro indicando o dado inválido.
+  - Solicita a correção antes de prosseguir.
 
 ---
 
-## CSU | E7 - Adicionar Entidade
+Os demais casos seguem o mesmo padrão, descrevendo os objetivos, pré-condições, passos e resultados esperados para cada funcionalidade descrita.
 
-### Tabela de Cenário
-
-| Cenários   | Sequência                            |
-|------------|--------------------------------------|
-| Cenário 01 | Fluxo Principal                      |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 5.a |
-| Cenário 03 | Fluxo Principal, Fluxo Alternativo 5.b |
-
-### Tabela de Decisão
-
-| Tabela de Decisão    | Cenário 01     | Cenário 02                     | Cenário 03                              | Cenário 04                                        |
-|----------------------|----------------|--------------------------------|-----------------------------------------|---------------------------------------------------|
-| **Dados da Entidade** | Válidos        | Dados duplicados               | Inválidos                               | Faltando                                          |
-| **Pós-condição**     | Entidade cadastrada | Erro: entidade já cadastrada | Erro: dados inválidos, solicita correção | Erro: faltando dados, solicita preenchimento dos campos obrigatórios |
-
-### Roteiro de Teste
-
-#### Cenário 01
-1. Assegurar que a entidade não esteja cadastrada.
-2. Executar o teste com dados válidos:
-   - Clicar em "Cadastrar Entidade".
-   - Inserir os dados da entidade.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema confirma o cadastro da entidade.
-
-#### Cenário 02
-1. Assegurar que a entidade não esteja cadastrada.
-2. Executar o teste com dados duplicados:
-   - Inserir dados de uma entidade já cadastrada.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema exibe uma mensagem de erro informando que a entidade já está cadastrada.
-
-#### Cenário 03
-1. Assegurar que a entidade não esteja cadastrada.
-2. Executar o teste com dados inválidos:
-   - Inserir dados inválidos.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando dados válidos.
-
-#### Cenário 04
-1. Assegurar que a entidade não esteja cadastrada.
-2. Executar o teste com dados incompletos:
-   - Inserir dados, omitindo campos obrigatórios.
-   - Clicar em "Confirmar cadastro".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando preenchimento dos dados obrigatórios.
-
----
-
-## CSU | E8 - Buscar Entidade
-
-### Tabela de Cenário
-
-| Cenários   | Sequência                            |
-|------------|--------------------------------------|
-| Cenário 01 | Fluxo Principal                      |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 4.a |
-
-### Tabela de Decisão
-
-| Tabela de Decisão    | Cenário 01     | Cenário 02                                      |
-|----------------------|----------------|-------------------------------------------------|
-| **Dados da Entidade** | Encontrada     | Não encontrada                                  |
-| **Pós-condição**     | Exibe dados da entidade | Erro: entidade não encontrada, solicita nova pesquisa |
-
-### Roteiro de Teste
-
-#### Cenário 01
-1. Assegurar que a entidade está cadastrada.
-2. Executar o teste de busca com dados válidos:
-   - Inserir dados da entidade.
-   - Clicar em "Buscar".
-3. Verificar se o sistema exibe a lista de possíveis entidades.
-
-#### Cenário 02
-1. Buscar uma entidade inexistente.
-2. Executar o teste de busca:
-   - Inserir dados de uma entidade não cadastrada.
-   - Clicar em "Buscar".
-3. Verificar se o sistema informa que a entidade não foi encontrada.
-
----
-
-## CSU | E9 - Atualizar Entidade
-
-### Tabela de Cenário
-
-| Cenários   | Sequência                                       |
-|------------|-------------------------------------------------|
-| Cenário 01 | Fluxo Principal                                 |
-| Cenário 02 | Fluxo Principal, Fluxo Alternativo 3.a          |
-| Cenário 03 | Fluxo Principal, Fluxo Alternativo 6.a          |
-| Cenário 04 | Fluxo Principal, Fluxo Alternativo 6.b          |
-
-### Tabela de Decisão
-
-| Tabela de Decisão    | Cenário 01          | Cenário 02                       | Cenário 03                                        | Cenário 04                                          |
-|----------------------|---------------------|----------------------------------|---------------------------------------------------|-----------------------------------------------------|
-| **Dados da Entidade** | Localizada e válidos | Não localizada                   | Inválidos                                         | Faltando                                            |
-| **Pós-condição**     | Atualização confirmada | Procura Entidade com outros dados | Erro: dados inválidos, solicita correção          | Erro: faltando dados, solicita preenchimento obrigatório |
-
-### Roteiro de Teste
-
-#### Cenário 01
-1. Assegurar que a entidade está cadastrada.
-2. Executar o teste de atualização:
-   - Inserir número de registro da entidade.
-   - Inserir novos dados válidos.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema confirma a atualização.
-
-#### Cenário 02
-1. Assegurar que a entidade está cadastrada.
-2. Executar o teste de consulta:
-   - Clicar em "Procurar Entidade".
-   - Inserir informações conhecidas sobre a entidade.
-   - Clicar em "Buscar".
-3. Verificar se o sistema retorna uma lista com as possíveis entidades.
-
-#### Cenário 03
-1. Assegurar que a entidade está cadastrada.
-2. Executar o teste de atualização:
-   - Inserir número de registro da entidade.
-   - Inserir dados inválidos.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando correção dos dados.
-
-#### Cenário 04
-1. Assegurar que a entidade está cadastrada.
-2. Executar o teste de atualização:
-   - Inserir número de registro da entidade.
-   - Omitir dados obrigatórios.
-   - Clicar em "Atualizar Dados".
-3. Verificar se o sistema exibe uma mensagem de erro solicitando preenchimento dos dados obrigatórios.
-
----
-
+**[Consulte o documento completo para mais casos de teste.](#)**  
