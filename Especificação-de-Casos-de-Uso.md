@@ -7,27 +7,6 @@
 
 ---
 
-## Histórico de Revisões
-| **Data**       | **Versão** | **Autor**         | **Descrição** |
-|-----------------|------------|-------------------|---------------|
-|                 |            |                   |               |
-
----
-
-## Revisões do Documento
-| **Data**       | **Versão** | **Nome da Revisão** | **Informações de Contato** |
-|-----------------|------------|---------------------|----------------------------|
-|                 |            |                     |                            |
-
----
-
-## Aprovação do Documento
-| **Data**       | **Versão** | **Nome**            | **Informações de Contato** |
-|-----------------|------------|---------------------|----------------------------|
-|                 |            |                     |                            |
-
----
-
 # Casos de Uso do Sistema de Gestão
 
 ## Formulário de Casos de Uso
